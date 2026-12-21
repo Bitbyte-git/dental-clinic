@@ -9,7 +9,7 @@ export const CLINIC = {
     "https://wa.me/919943314747?text=Hello%20Dr.%20Avanthika's%20Dentistry%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.",
   instagramHref: "https://www.instagram.com/dr.avanthika_dentistry/",
   mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Itteri+Road+MBS+Nagar+Hasthampatti+Salem+Tamil+Nadu+636007",
+    "https://www.google.com/maps/place/Dr.AVANTHIKA'S+DENTISTRY/@11.6740786,78.1589479,17z/data=!3m1!4b1!4m6!3m5!1s0x3babf17f040bee13:0x965dc7e61ae132b9!8m2!3d11.6740734!4d78.1615228!16s%2Fg%2F11s9hc82lr?entry=ttu",
   hours: [
     { days: "Mon – Thu & Sat", time: "10:00 AM – 8:00 PM" },
     { days: "Friday", time: "8:00 AM – 8:00 PM" },

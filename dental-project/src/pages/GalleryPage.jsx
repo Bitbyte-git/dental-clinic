@@ -1,6 +1,5 @@
-import { Camera } from "lucide-react";
 import { CLINIC } from "../data/clinicData";
-import { Breadcrumbs, ContactCtaBanner } from "../components/SharedSections";
+import { Breadcrumbs, ContactCtaBanner, InstagramIcon } from "../components/SharedSections";
 
 const GALLERY_HIGHLIGHTS = [
   {
@@ -69,7 +68,7 @@ export default function GalleryPage() {
               rel="noreferrer"
               className="btn btn-primary"
             >
-              <Camera size={18} />
+              <InstagramIcon size={18} />
               Follow @dr.avanthika_dentistry on Instagram
             </a>
           </div>
