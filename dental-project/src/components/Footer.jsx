@@ -41,8 +41,17 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <center> <span>© {new Date().getFullYear()} Designed, Developed, Hosted and Maintained by Bit Byte Technologies
-          </span></center>
+          <span>
+            © {new Date().getFullYear()} Designed, Developed, Hosted and Maintained by{" "}
+            <a
+              href="https://bitbytetech.org"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "var(--gold)", fontWeight: 600 }}
+            >
+              Bit Byte Technologies
+            </a>
+          </span>
         </div>
       </div>
     </footer>
