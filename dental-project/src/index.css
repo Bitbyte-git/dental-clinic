@@ -43,7 +43,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   color: var(--navy);
   margin: 0 0 0.75rem;
@@ -223,9 +228,11 @@ img {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .grid-2 {
     grid-template-columns: 1fr;
   }
@@ -235,12 +242,15 @@ img {
   .container {
     padding: 0 18px;
   }
+
   .section {
     padding: 44px 0;
   }
+
   .card {
     padding: 22px;
   }
+
   .grid-4,
   .grid-3,
   .grid-2 {
@@ -251,22 +261,165 @@ img {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 248, 239, 0.72) 0%,
-    rgba(255, 248, 239, 0.38) 45%,
-    rgba(255, 248, 239, 0) 75%
-  );
+  background: linear-gradient(90deg,
+      rgba(255, 248, 239, 0.72) 0%,
+      rgba(255, 248, 239, 0.38) 45%,
+      rgba(255, 248, 239, 0) 75%);
   z-index: 0;
 }
 
 @media (max-width: 768px) {
   .hero-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(255, 248, 239, 0.9) 0%,
-      rgba(255, 248, 239, 0.78) 60%,
-      rgba(255, 248, 239, 0.55) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(255, 248, 239, 0.9) 0%,
+        rgba(255, 248, 239, 0.78) 60%,
+        rgba(255, 248, 239, 0.55) 100%);
   }
+}
+
+/* Animations & Transitions */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBgZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-bg-anim {
+  animation: heroBgZoom 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-anim-1 {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-anim-2 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-anim-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-anim-4 {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.hero-anim-5 {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.page-transition {
+  animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-bg-anim,
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4,
+  .hero-anim-5,
+  .page-transition {
+    animation: none !important;
+  }
+}
+
+@keyframes kilovoltCrackle {
+  0%, 94%, 100% {
+    opacity: 1;
+    text-shadow: none;
+    transform: translate(0, 0);
+  }
+  95% {
+    opacity: 0.45;
+    text-shadow: 0 0 8px rgba(38, 136, 204, 0.9), 0 0 18px rgba(223, 241, 247, 0.95);
+    transform: translate(-0.5px, 0.5px);
+  }
+  96.5% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(38, 136, 204, 1), 0 0 26px rgba(38, 136, 204, 0.65);
+    transform: translate(0.5px, -0.5px);
+  }
+  98% {
+    opacity: 0.6;
+    text-shadow: 0 0 6px rgba(245, 189, 53, 0.85);
+    transform: translate(0, 0);
+  }
+  99% {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(38, 136, 204, 0.9);
+  }
+}
+
+.kilovolt-char {
+  display: inline-block;
+  animation: kilovoltCrackle 10s infinite;
+  will-change: opacity, transform, text-shadow;
+}
+
+@keyframes kilovoltCrackle {
+  0%, 94%, 100% {
+    opacity: 1;
+    text-shadow: none;
+    transform: translate(0, 0);
+  }
+  95% {
+    opacity: 0.45;
+    text-shadow: 0 0 8px rgba(38, 136, 204, 0.9), 0 0 18px rgba(223, 241, 247, 0.95);
+    transform: translate(-0.5px, 0.5px);
+  }
+  96.5% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(38, 136, 204, 1), 0 0 26px rgba(38, 136, 204, 0.65);
+    transform: translate(0.5px, -0.5px);
+  }
+  98% {
+    opacity: 0.6;
+    text-shadow: 0 0 6px rgba(245, 189, 53, 0.85);
+    transform: translate(0, 0);
+  }
+  99% {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(38, 136, 204, 0.9);
+  }
+}
+
+.kilovolt-char {
+  display: inline-block;
+  animation: kilovoltCrackle 10s infinite;
+  will-change: opacity, transform, text-shadow;
 }

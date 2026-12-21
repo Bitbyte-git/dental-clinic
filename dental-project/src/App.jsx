@@ -22,6 +22,30 @@ function ScrollToTop() {
   return null;
 }
 
+function AnimatedRoutes() {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="page-transition">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/aboutus" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        {SERVICES.map((service) => (
+          <Route
+            key={service.slug}
+            path={service.path}
+            element={<ServiceDetailPage slug={service.slug} />}
+          />
+        ))}
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/contactus" element={<ContactPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -35,22 +59,7 @@ export default function App() {
       >
         <Header />
         <main style={{ flex: 1 }}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/aboutus" element={<AboutPage />} />
-            <Route path="/services" element={<ServicesPage />} />
-            {SERVICES.map((service) => (
-              <Route
-                key={service.slug}
-                path={service.path}
-                element={<ServiceDetailPage slug={service.slug} />}
-              />
-            ))}
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/contactus" element={<ContactPage />} />
-            <Route path="/faq" element={<FaqPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <AnimatedRoutes />
         </main>
         <Footer />
         <FloatingWhatsApp />

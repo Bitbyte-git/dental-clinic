@@ -44,6 +44,8 @@ const FEATURE_STRIP = [
   },
 ];
 
+const HERO_TITLE = "Gentle, Modern Dental Care for Every Smile";
+
 export default function HomePage() {
   const featuredServices = SERVICES.slice(0, 6);
 
@@ -75,7 +77,6 @@ export default function HomePage() {
             }}
           />
         </picture>
-        <div aria-hidden="true" className="hero-overlay" />
         <div
           className="container"
           style={{
@@ -84,15 +85,29 @@ export default function HomePage() {
           }}
         >
           <div style={{ maxWidth: "600px" }}>
-            <span className="eyebrow eyebrow-gold">
+            <span className="eyebrow eyebrow-gold hero-anim-1">
               {CLINIC.tagline}
             </span>
             <h1 style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.35rem)", marginBottom: "18px" }}>
-              Gentle, Modern{" "}
-              <span style={{ color: "var(--blue)" }}>Dental Care</span> for
-              Every Smile
+              {HERO_TITLE.split("").map((char, idx) => {
+                const isBlue = idx >= 15 && idx < 26;
+                const delay = `${((idx * 0.17) % 2.4).toFixed(2)}s`;
+                return (
+                  <span
+                    key={idx}
+                    className="kilovolt-char"
+                    style={{
+                      color: isBlue ? "var(--blue)" : "var(--navy)",
+                      animationDelay: delay,
+                    }}
+                  >
+                    {char === " " ? "\u00A0" : char}
+                  </span>
+                );
+              })}
             </h1>
             <p
+              className="hero-anim-3"
               style={{
                 fontSize: "1.08rem",
                 fontWeight: 600,
@@ -106,7 +121,7 @@ export default function HomePage() {
               technology and expert care under one roof, we make every
               treatment painless, precise, and stress-free.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+            <div className="hero-anim-4" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
               <a
                 href={CLINIC.whatsappHref}
                 target="_blank"
@@ -122,6 +137,7 @@ export default function HomePage() {
               </Link>
             </div>
             <div
+              className="hero-anim-5"
               style={{
                 display: "flex",
                 flexWrap: "wrap",
