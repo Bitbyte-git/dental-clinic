@@ -84,7 +84,7 @@ export function ContactCtaBanner() {
                 marginTop: "22px",
               }}
             >
-              <Link to="/contactus" className="btn btn-gold">
+              <Link to="/contactus" className="btn btn-gold header-cta-animated">
                 <MessageCircle size={18} />
                 Book Appointment
               </Link>

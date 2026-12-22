@@ -3,7 +3,7 @@ export const CLINIC = {
   shortName: "Dr. Avanthika's",
   tagline: "Multispeciality Dental Clinic • Hasthampatti, Salem",
   address: "Itteri Road, MBS Nagar, Hasthampatti, Salem, Tamil Nadu – 636007",
-  phoneDisplay: "099433 14747",
+  phoneDisplay: "+91 99433 14747",
   phoneHref: "tel:+919943314747",
   whatsappHref:
     "https://wa.me/919943314747?text=Hello%20Dr.%20Avanthika's%20Dentistry%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.",

@@ -18,7 +18,7 @@ export default function ContactPage() {
           Salem.
         </p>
 
-        <div className="grid-2" style={{ gap: "28px" }}>
+        <div className="grid-2" style={{ gap: "28px", alignItems: "start" }}>
           <div className="card">
             <h2 style={{ fontSize: "1.35rem", marginBottom: "18px" }}>
               Clinic Details

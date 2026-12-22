@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Calendar, Clock, MessageCircle, User, Phone, Stethoscope } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Calendar, Clock, MessageCircle, User, Phone, Stethoscope, ChevronDown } from "lucide-react";
 import { SERVICES, EXTRA_SPECIALTIES } from "../data/clinicData";
 
 const TIME_SLOTS = [
@@ -22,7 +22,19 @@ export default function AppointmentForm({ defaultService = "" }) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState(TIME_SLOTS[1]);
   const [service, setService] = useState(defaultService || ALL_SERVICE_OPTIONS[0]);
+  const [serviceOpen, setServiceOpen] = useState(false);
   const [notes, setNotes] = useState("");
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServiceOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const today = new Date().toISOString().split("T")[0];
 
@@ -100,22 +112,88 @@ export default function AppointmentForm({ defaultService = "" }) {
         </div>
       </div>
 
-      <div>
-        <label htmlFor="appt-service" style={labelStyle}>
+      <div ref={dropdownRef} style={{ position: "relative" }}>
+        <label htmlFor="appt-service-btn" style={labelStyle}>
           <Stethoscope size={15} color="#2688CC" /> Select Service *
         </label>
-        <select
-          id="appt-service"
-          value={service}
-          onChange={(e) => setService(e.target.value)}
-          style={inputStyle}
+        <button
+          id="appt-service-btn"
+          type="button"
+          aria-expanded={serviceOpen}
+          onClick={() => setServiceOpen((o) => !o)}
+          style={{
+            ...inputStyle,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            cursor: "pointer",
+            textAlign: "left",
+          }}
         >
-          {ALL_SERVICE_OPTIONS.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt}
-            </option>
-          ))}
-        </select>
+          <span>{service}</span>
+          <ChevronDown
+            size={16}
+            color="#123F60"
+            style={{
+              transform: serviceOpen ? "rotate(180deg)" : "rotate(0deg)",
+              transition: "transform 0.2s ease",
+            }}
+          />
+        </button>
+
+        {serviceOpen && (
+          <ul
+            role="listbox"
+            style={{
+              position: "absolute",
+              top: "100%",
+              left: 0,
+              right: 0,
+              marginTop: "6px",
+              padding: "6px",
+              listStyle: "none",
+              backgroundColor: "var(--white)",
+              border: "1px solid rgba(18, 63, 96, 0.16)",
+              borderRadius: "14px",
+              boxShadow: "var(--shadow-card)",
+              maxHeight: "220px",
+              overflowY: "auto",
+              zIndex: 30,
+            }}
+          >
+            {ALL_SERVICE_OPTIONS.map((opt) => {
+              const selected = opt === service;
+              return (
+                <li key={opt}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setService(opt);
+                      setServiceOpen(false);
+                    }}
+                    style={{
+                      width: "100%",
+                      textAlign: "left",
+                      padding: "9px 12px",
+                      borderRadius: "10px",
+                      border: "none",
+                      backgroundColor: selected ? "var(--light-blue)" : "transparent",
+                      color: "var(--navy)",
+                      fontFamily: "var(--font-body)",
+                      fontWeight: selected ? 700 : 500,
+                      fontSize: "0.92rem",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {opt}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       <div className="grid-2" style={{ gap: "12px" }}>

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { FloatingWhatsApp } from "./components/SharedSections";
+import BookingPopupModal from "./components/BookingPopupModal";
 import { SERVICES } from "./data/clinicData";
 
 import HomePage from "./pages/HomePage";
@@ -63,6 +64,7 @@ export default function App() {
         </main>
         <Footer />
         <FloatingWhatsApp />
+        <BookingPopupModal />
       </div>
     </BrowserRouter>
   );

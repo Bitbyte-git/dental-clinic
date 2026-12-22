@@ -59,6 +59,7 @@ h6 {
 p {
   margin: 0 0 1rem;
   color: var(--text);
+  text-align: justify;
 }
 
 a {

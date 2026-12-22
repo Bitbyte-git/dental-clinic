@@ -122,7 +122,7 @@ export default function ServicesPage() {
                   border: "1px solid rgba(18, 63, 96, 0.06)",
                 }}
               >
-                <div>
+                <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
                   <div
                     style={{
                       display: "flex",
@@ -150,6 +150,7 @@ export default function ServicesPage() {
                         fontSize: "0.76rem",
                         fontWeight: 600,
                         color: "var(--blue)",
+                        textAlign: "right",
                       }}
                     >
                       {service.category}
@@ -172,6 +173,7 @@ export default function ServicesPage() {
                         fontSize: "0.85rem",
                         color: "var(--navy)",
                         fontWeight: 600,
+                        marginTop: "auto",
                         marginBottom: "18px",
                         padding: "10px 12px",
                         borderRadius: "12px",

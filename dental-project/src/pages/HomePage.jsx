@@ -25,10 +25,16 @@ const FEATURE_STRIP = [
     icon: Sparkles,
   },
   {
-    title: "Intraoral Scanner",
-    desc: "Accurate digital impressions with no messy moulds.",
+    title: "Advanced Technology",
+    desc: "Intraoral scanner for accurate, comfortable digital impressions, no messy moulds.",
     bg: "var(--mint)",
     icon: ScanLine,
+  },
+  {
+    title: "Spacious & Modern",
+    desc: "Multiple dental chairs for faster appointments and zero waiting.",
+    bg: "var(--pale-blue)",
+    icon: CheckCircle2,
   },
   {
     title: "100% Sterilization",
@@ -38,7 +44,7 @@ const FEATURE_STRIP = [
   },
   {
     title: "Caring Team",
-    desc: "Trained, friendly assistants who put you at ease.",
+    desc: "Trained, friendly assistants who make you feel at ease.",
     bg: "rgba(245, 189, 53, 0.25)",
     icon: HeartHandshake,
   },
@@ -126,7 +132,7 @@ export default function HomePage() {
                 href={CLINIC.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary header-cta-animated"
               >
                 <MessageCircle size={18} />
                 Book Appointment
@@ -155,49 +161,6 @@ export default function HomePage() {
                 <MapPin size={15} color="#2688CC" /> Hasthampatti, Salem
               </span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Horizontal Four-Item Feature Strip */}
-      <section className="section-sm section-pale">
-        <div className="container">
-          <div className="grid-4">
-            {FEATURE_STRIP.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="card"
-                  style={{
-                    padding: "22px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "12px",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "50px",
-                      height: "50px",
-                      borderRadius: "16px",
-                      backgroundColor: item.bg,
-                      display: "grid",
-                      placeItems: "center",
-                      color: "var(--navy)",
-                    }}
-                  >
-                    <Icon size={24} />
-                  </div>
-                  <div>
-                    <h3 style={{ fontSize: "1.08rem", marginBottom: "6px" }}>
-                      {item.title}
-                    </h3>
-                    <p style={{ margin: 0, fontSize: "0.9rem" }}>{item.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>

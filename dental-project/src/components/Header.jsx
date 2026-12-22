@@ -9,8 +9,6 @@ const NAV_ITEMS = [
   { label: "Home", to: "/" },
   { label: "About Us", to: "/aboutus" },
   { label: "Services", to: "/services" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contactus" },
 ];
 
@@ -56,7 +54,7 @@ export default function Header() {
             <Phone size={16} />
             <span>{CLINIC.phoneDisplay}</span>
           </a>
-          <Link to="/contactus" className="btn btn-primary header-cta">
+          <Link to="/contactus" className="btn btn-primary header-cta header-cta-animated">
             <Calendar size={16} />
             <span>Book Visit</span>
           </Link>
