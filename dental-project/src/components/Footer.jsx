@@ -47,7 +47,7 @@ export default function Footer() {
               href="https://bitbytetech.org"
               target="_blank"
               rel="noreferrer"
-              style={{ color: "var(--gold)", fontWeight: 600 }}
+              style={{ color: "var(--gold)", fontWeight: 600, whiteSpace: "nowrap" }}
             >
               Bit Byte Technologies
             </a>

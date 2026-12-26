@@ -105,26 +105,24 @@ export function ContactCtaBanner() {
 
           <div
             style={{
-              backgroundColor: "rgba(255,255,255,0.08)",
               borderRadius: "24px",
-              padding: "28px",
-              border: "1px solid rgba(255,255,255,0.14)",
+              overflow: "hidden",
+              border: "2px solid rgba(255,255,255,0.18)",
+              boxShadow: "0 16px 36px rgba(0, 0, 0, 0.22)",
+              height: "260px",
+              backgroundColor: "#EAF6F8",
             }}
           >
-            <h3 style={{ fontSize: "1.2rem", marginBottom: "14px" }}>
-              Clinic Information
-            </h3>
-            <p style={{ display: "flex", gap: "10px", marginBottom: "12px" }}>
-              <MapPin size={18} color="#F5BD35" style={{ flexShrink: 0, marginTop: 3 }} />
-              <span>{CLINIC.address}</span>
-            </p>
-            <div style={{ fontSize: "0.94rem", color: "rgba(255,255,255,0.86)" }}>
-              {CLINIC.hours.map((h) => (
-                <div key={h.days} style={{ marginBottom: "6px" }}>
-                  <strong>{h.days}:</strong> {h.time}
-                </div>
-              ))}
-            </div>
+            <iframe
+              title="Dr. Avanthika's Dentistry Location Map"
+              src="https://maps.google.com/maps?q=11.6740734,78.1615228%20(Dr.AVANTHIKA'S%20DENTISTRY)&t=&z=17&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: "block" }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>

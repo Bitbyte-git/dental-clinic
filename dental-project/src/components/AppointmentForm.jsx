@@ -2,13 +2,18 @@ import { useState, useRef, useEffect } from "react";
 import { Calendar, Clock, MessageCircle, User, Phone, Stethoscope, ChevronDown } from "lucide-react";
 import { SERVICES, EXTRA_SPECIALTIES } from "../data/clinicData";
 
-const TIME_SLOTS = [
-  "08:00 AM – 10:00 AM (Fri only)",
+const WEEKDAY_SLOTS = [
   "10:00 AM – 12:00 PM",
   "12:00 PM – 02:00 PM",
   "02:00 PM – 04:00 PM",
   "04:00 PM – 06:00 PM",
-  "06:00 PM – 08:00 PM (Mon–Sat)",
+  "06:00 PM – 08:00 PM",
+];
+
+const SUNDAY_SLOTS = [
+  "10:00 AM – 12:00 PM",
+  "12:00 PM – 02:00 PM",
+  "02:00 PM – 03:00 PM",
 ];
 
 const ALL_SERVICE_OPTIONS = [
@@ -17,14 +22,23 @@ const ALL_SERVICE_OPTIONS = [
 ];
 
 export default function AppointmentForm({ defaultService = "" }) {
+  const today = new Date().toISOString().split("T")[0];
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState(TIME_SLOTS[1]);
+  const [date, setDate] = useState(today);
+  const isSunday = date ? new Date(`${date}T00:00:00`).getDay() === 0 : false;
+  const availableSlots = isSunday ? SUNDAY_SLOTS : WEEKDAY_SLOTS;
+  const [time, setTime] = useState(availableSlots[0]);
   const [service, setService] = useState(defaultService || ALL_SERVICE_OPTIONS[0]);
   const [serviceOpen, setServiceOpen] = useState(false);
   const [notes, setNotes] = useState("");
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!availableSlots.includes(time)) {
+      setTime(availableSlots[0]);
+    }
+  }, [date, availableSlots, time]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -36,7 +50,11 @@ export default function AppointmentForm({ defaultService = "" }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const today = new Date().toISOString().split("T")[0];
+  useEffect(() => {
+    if (!availableSlots.includes(time)) {
+      setTime(availableSlots[0]);
+    }
+  }, [date, availableSlots, time]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -89,9 +107,11 @@ export default function AppointmentForm({ defaultService = "" }) {
             id="appt-name"
             type="text"
             required
+            pattern="[A-Za-z\s.]{2,}"
+            title="Please enter letters only"
             placeholder="Your full name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setName(e.target.value.replace(/[^a-zA-Z\s.]/g, ""))}
             style={inputStyle}
           />
         </div>
@@ -103,10 +123,15 @@ export default function AppointmentForm({ defaultService = "" }) {
           <input
             id="appt-phone"
             type="tel"
+            inputMode="numeric"
             required
-            placeholder="e.g. 98765 43210"
+            pattern="\d{10}"
+            title="Please enter a 10-digit mobile number"
+            minLength={10}
+            maxLength={10}
+            placeholder="e.g. 9876543210"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
             style={inputStyle}
           />
         </div>
@@ -222,7 +247,7 @@ export default function AppointmentForm({ defaultService = "" }) {
             onChange={(e) => setTime(e.target.value)}
             style={inputStyle}
           >
-            {TIME_SLOTS.map((slot) => (
+            {availableSlots.map((slot) => (
               <option key={slot} value={slot}>
                 {slot}
               </option>

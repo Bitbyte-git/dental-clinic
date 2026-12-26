@@ -16,6 +16,7 @@ import heroImg from "../assets/Hero-section-BG.png";
 import heroMobileImg from "../assets/hero-section-bg-mobile.png";
 import aboutImg from "../assets/About-us-Image.png";
 import { ContactCtaBanner } from "../components/SharedSections";
+import InvisalignShowcase from "../components/InvisalignShowcase";
 
 const FEATURE_STRIP = [
   {
@@ -59,7 +60,7 @@ export default function HomePage() {
     <>
       {/* 2. Hero with Full-Width Background Image */}
       <section
-        className="section"
+        className="section hero-section"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -73,6 +74,7 @@ export default function HomePage() {
             src={heroImg}
             alt=""
             aria-hidden="true"
+            className="hero-bg-img"
             style={{
               position: "absolute",
               inset: 0,
@@ -94,20 +96,31 @@ export default function HomePage() {
             <span className="eyebrow eyebrow-gold hero-anim-1">
               {CLINIC.tagline}
             </span>
-            <h1 style={{ fontSize: "clamp(2.2rem, 4.4vw, 3.35rem)", marginBottom: "18px" }}>
-              {HERO_TITLE.split("").map((char, idx) => {
-                const isBlue = idx >= 15 && idx < 26;
-                const delay = `${((idx * 0.17) % 2.4).toFixed(2)}s`;
+            <h1 style={{ fontSize: "clamp(2rem, 4.4vw, 3.35rem)", marginBottom: "18px" }}>
+              {HERO_TITLE.split(" ").map((word, wIdx, words) => {
+                const startIdx = words.slice(0, wIdx).join(" ").length + (wIdx > 0 ? 1 : 0);
                 return (
                   <span
-                    key={idx}
-                    className="kilovolt-char"
-                    style={{
-                      color: isBlue ? "var(--blue)" : "var(--navy)",
-                      animationDelay: delay,
-                    }}
+                    key={wIdx}
+                    style={{ display: "inline-block", whiteSpace: "nowrap", marginRight: "0.26em" }}
                   >
-                    {char === " " ? "\u00A0" : char}
+                    {word.split("").map((char, cIdx) => {
+                      const idx = startIdx + cIdx;
+                      const isBlue = idx >= 15 && idx < 26;
+                      const delay = `${((idx * 0.17) % 2.4).toFixed(2)}s`;
+                      return (
+                        <span
+                          key={cIdx}
+                          className="kilovolt-char"
+                          style={{
+                            color: isBlue ? "var(--blue)" : "var(--navy)",
+                            animationDelay: delay,
+                          }}
+                        >
+                          {char}
+                        </span>
+                      );
+                    })}
                   </span>
                 );
               })}
@@ -128,15 +141,14 @@ export default function HomePage() {
               treatment painless, precise, and stress-free.
             </p>
             <div className="hero-anim-4" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-              <a
-                href={CLINIC.whatsappHref}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
                 className="btn btn-primary header-cta-animated"
               >
                 <MessageCircle size={18} />
                 Book Appointment
-              </a>
+              </button>
               <Link to="/services" className="btn btn-outline">
                 Explore Services
                 <ArrowRight size={18} />
@@ -154,9 +166,17 @@ export default function HomePage() {
                 color: "var(--navy)",
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <a
+                href={CLINIC.phoneHref}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  color: "var(--navy)",
+                }}
+              >
                 <Phone size={15} color="#2688CC" /> {CLINIC.phoneDisplay}
-              </span>
+              </a>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <MapPin size={15} color="#2688CC" /> Hasthampatti, Salem
               </span>
@@ -164,6 +184,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Invisalign Highlight Banner */}
+      <InvisalignShowcase />
 
       {/* 4. Dental Services Heading and Six Service Cards */}
       <section className="section">
@@ -298,9 +321,9 @@ export default function HomePage() {
       </section>
 
       {/* 6. Neutral Clinic Showcase Area (No fabricated before/afters) */}
-      <section className="section section-pale">
+      <section className="section-sm section-pale">
         <div className="container">
-          <div style={{ textAlign: "center", maxWidth: "660px", margin: "0 auto 36px" }}>
+          <div style={{ textAlign: "center", maxWidth: "820px", margin: "0 auto 28px" }}>
             <span className="eyebrow">Clinic Environment</span>
             <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.3rem)" }}>
               Designed for Comfort, Hygiene &amp; Zero Waiting
@@ -328,10 +351,16 @@ export default function HomePage() {
             </div>
             <div className="card">
               <h3 style={{ fontSize: "1.15rem" }}>Open 7 Days a Week</h3>
-              <p style={{ margin: 0, fontSize: "0.93rem" }}>
-                <Clock size={14} style={{ verticalAlign: "middle", marginRight: 6 }} />
-                Mon–Thu &amp; Sat: 10 AM–8 PM • Fri: 8 AM–8 PM • Sun: 10 AM–3 PM
-              </p>
+              <div style={{ fontSize: "0.93rem", display: "flex", flexDirection: "column", gap: "4px" }}>
+                {CLINIC.hours.map((h) => (
+                  <div key={h.days} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <Clock size={14} color="#2688CC" style={{ flexShrink: 0 }} />
+                    <span>
+                      <strong>{h.days}:</strong> {h.time}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

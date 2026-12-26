@@ -54,10 +54,21 @@ export default function Header() {
             <Phone size={16} />
             <span>{CLINIC.phoneDisplay}</span>
           </a>
-          <Link to="/contactus" className="btn btn-primary header-cta header-cta-animated">
+          <Link
+            to="/contactus"
+            className="btn btn-primary header-cta header-cta-animated"
+            onMouseEnter={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
+          >
             <Calendar size={16} />
             <span>Book Visit</span>
           </Link>
+          <a
+            href={CLINIC.phoneHref}
+            className="mobile-phone-icon"
+            aria-label="Call clinic"
+          >
+            <Phone size={20} />
+          </a>
           <button
             type="button"
             className="mobile-toggle"

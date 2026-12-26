@@ -70,15 +70,14 @@ export default function ServiceDetailPage({ slug }) {
               </ul>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                <a
-                  href={CLINIC.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-primary"
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
+                  className="btn btn-primary header-cta-animated"
                 >
                   <MessageCircle size={18} />
-                  Enquire on WhatsApp
-                </a>
+                  Book Appointment
+                </button>
                 <a href={CLINIC.phoneHref} className="btn btn-outline">
                   <Phone size={18} />
                   Call {CLINIC.phoneDisplay}

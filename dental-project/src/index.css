@@ -141,7 +141,7 @@ img {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.98rem;
-  border: 2px solid transparent;
+  border: 0;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
   text-decoration: none;
@@ -176,7 +176,7 @@ img {
 .btn-outline {
   background-color: var(--white);
   color: var(--navy);
-  border-color: var(--navy);
+  border: 2px solid var(--navy);
 }
 
 .btn-outline:hover {
@@ -198,13 +198,16 @@ img {
   background-color: var(--white);
   border-radius: var(--radius-lg);
   padding: 28px;
+  border: 1px solid rgba(18, 63, 96, 0.06);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px) scale(1.015);
+  border-color: rgba(38, 136, 204, 0.45);
+  box-shadow: 0 22px 44px rgba(18, 63, 96, 0.14);
 }
 
 .grid-2 {
@@ -423,4 +426,84 @@ img {
   display: inline-block;
   animation: kilovoltCrackle 10s infinite;
   will-change: opacity, transform, text-shadow;
+}
+
+@keyframes invisalignFeatureFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.invisalign-feature-item {
+  animation: invisalignFeatureFloat 3.4s ease-in-out infinite;
+  transition: transform 0.22s ease;
+}
+
+.invisalign-feature-item:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+a[href^="tel:"] {
+  letter-spacing: 0.03em;
+  word-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  .btn {
+    padding: 11px 20px;
+    font-size: 0.92rem;
+  }
+  .invisalign-carousel-wrap {
+    transform: scale(0.74);
+    transform-origin: center center;
+    margin: -24px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-anim-4 .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .grid-3 .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 32px !important;
+    padding-bottom: 40px !important;
+  }
+  .hero-bg-img {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .invisalign-carousel-wrap {
+    transform: scale(0.64);
+    margin: -36px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
