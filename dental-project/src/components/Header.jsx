@@ -54,14 +54,14 @@ export default function Header() {
             <Phone size={16} />
             <span>{CLINIC.phoneDisplay}</span>
           </a>
-          <Link
-            to="/contactus"
+          <button
+            type="button"
             className="btn btn-primary header-cta header-cta-animated"
-            onMouseEnter={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
+            onClick={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
           >
             <Calendar size={16} />
             <span>Book Visit</span>
-          </Link>
+          </button>
           <a
             href={CLINIC.phoneHref}
             className="mobile-phone-icon"

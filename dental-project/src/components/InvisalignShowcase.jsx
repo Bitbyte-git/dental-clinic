@@ -103,9 +103,19 @@ export default function InvisalignShowcase() {
                 A clear, comfortable, and removable aligner planned with our 3D
                 intraoral scanner—no messy moulds.
               </p>
-              <Link to="/services/invisalign" className="btn btn-primary header-cta-animated">
-                Explore Invisalign <ArrowRight size={16} />
-              </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(
+                    new CustomEvent("open-booking-modal", {
+                      detail: { service: "Invisalign / Invisible Aligners" },
+                    })
+                  )
+                }
+                className="btn btn-primary header-cta-animated"
+              >
+                Book Consultation <ArrowRight size={16} />
+              </button>
             </div>
 
             {/* Right: Auto-Rotating 3-Card Tilted Carousel */}

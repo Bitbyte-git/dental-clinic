@@ -4,20 +4,21 @@ import AppointmentForm from "./AppointmentForm";
 
 export default function BookingPopupModal() {
   const [open, setOpen] = useState(false);
+  const [defaultService, setDefaultService] = useState("");
 
   useEffect(() => {
-    let intervalId;
     const initialTimer = setTimeout(() => {
       setOpen(true);
-      intervalId = setInterval(() => {
-        setOpen(true);
-      }, 35000);
     }, 10000);
-    const handleOpen = () => setOpen(true);
+    const handleOpen = (e) => {
+      if (e?.detail?.service) {
+        setDefaultService(e.detail.service);
+      }
+      setOpen(true);
+    };
     window.addEventListener("open-booking-modal", handleOpen);
     return () => {
       clearTimeout(initialTimer);
-      if (intervalId) clearInterval(intervalId);
       window.removeEventListener("open-booking-modal", handleOpen);
     };
   }, []);
@@ -79,7 +80,7 @@ export default function BookingPopupModal() {
           Book an Appointment
         </h2>
 
-        <AppointmentForm />
+        <AppointmentForm defaultService={defaultService} />
 
         <button
           type="button"

@@ -35,6 +35,12 @@ export default function AppointmentForm({ defaultService = "" }) {
   const dropdownRef = useRef(null);
 
   useEffect(() => {
+    if (defaultService) {
+      setService(defaultService);
+    }
+  }, [defaultService]);
+
+  useEffect(() => {
     if (!availableSlots.includes(time)) {
       setTime(availableSlots[0]);
     }
@@ -49,6 +55,12 @@ export default function AppointmentForm({ defaultService = "" }) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (defaultService) {
+      setService(defaultService);
+    }
+  }, [defaultService]);
 
   useEffect(() => {
     if (!availableSlots.includes(time)) {

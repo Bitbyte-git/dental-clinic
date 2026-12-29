@@ -84,10 +84,14 @@ export function ContactCtaBanner() {
                 marginTop: "22px",
               }}
             >
-              <Link to="/contactus" className="btn btn-gold header-cta-animated">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-booking-modal"))}
+                className="btn btn-gold header-cta-animated"
+              >
                 <MessageCircle size={18} />
                 Book Appointment
-              </Link>
+              </button>
               <a
                 href={CLINIC.phoneHref}
                 className="btn btn-outline"
