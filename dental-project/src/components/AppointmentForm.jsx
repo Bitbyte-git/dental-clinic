@@ -11,9 +11,7 @@ const WEEKDAY_SLOTS = [
 ];
 
 const SUNDAY_SLOTS = [
-  "10:00 AM – 12:00 PM",
-  "12:00 PM – 02:00 PM",
-  "02:00 PM – 03:00 PM",
+  "Based On Appointment",
 ];
 
 const ALL_SERVICE_OPTIONS = [

@@ -350,7 +350,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="card">
-              <h3 style={{ fontSize: "1.15rem" }}>Open 7 Days a Week</h3>
+              <h3 style={{ fontSize: "1.15rem" }}>Clinic Hours</h3>
               <div style={{ fontSize: "0.93rem", display: "flex", flexDirection: "column", gap: "4px" }}>
                 {CLINIC.hours.map((h) => (
                   <div key={h.days} style={{ display: "flex", alignItems: "center", gap: "6px" }}>

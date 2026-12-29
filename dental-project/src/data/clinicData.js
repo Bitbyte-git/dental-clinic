@@ -12,7 +12,7 @@ export const CLINIC = {
     "https://www.google.com/maps/place/Dr.AVANTHIKA'S+DENTISTRY/@11.6740786,78.1589479,17z/data=!3m1!4b1!4m6!3m5!1s0x3babf17f040bee13:0x965dc7e61ae132b9!8m2!3d11.6740734!4d78.1615228!16s%2Fg%2F11s9hc82lr?entry=ttu",
   hours: [
     { days: "Mon – Sat", time: "10:00 AM – 8:00 PM" },
-    { days: "Sunday", time: "10:00 AM – 3:00 PM" },
+    { days: "Sunday", time: "Based On Appointment" },
   ],
 };
 
@@ -294,7 +294,7 @@ export const FAQS = [
   },
   {
     q: "What are your clinic hours?",
-    a: "We are open Monday to Thursday & Saturday from 10:00 AM to 8:00 PM, Friday from 8:00 AM to 8:00 PM, and Sunday from 10:00 AM to 3:00 PM.",
+    a: "We are open Monday to Saturday from 10:00 AM to 8:00 PM, and on Sunday based on appointment.",
   },
   {
     q: "How can I book an appointment?",
