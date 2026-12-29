@@ -310,7 +310,7 @@ export default function HomePage() {
                   </div>
                 ))}
               </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+              <div className="about-cta-wrap" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                 <Link to="/aboutus" className="btn btn-navy">
                   About Us
                 </Link>
